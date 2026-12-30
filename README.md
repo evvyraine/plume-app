@@ -4,7 +4,7 @@ Record a conversation or import a file to get a transcript. Plume processes spee
 
 ## Get started
 
-1. Open `Plume.html` in your browser. If you use the web app, open your usual Plume address.
+1. [Open Plume in your browser](https://evvyraine.github.io/plume-app/) or launch `Plume.html` if you have the standalone version.
 2. Close the model picker if it appears. To switch to English, choose **Settings → Interface → English**.
 3. Go to **Settings → Speech models** and download a pack for the language you’ll record. Choose that language under **Speech language**.
 
