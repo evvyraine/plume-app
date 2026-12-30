@@ -1,0 +1,25 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source("../components");
+@import "./base.css";
+@import "./workspace.css";
+@import "./studio.css";
+@import "./dialogs.css";
+@import "./responsive.css";
+@import "./interactions.css";
+
+@source "../main.tsx";
+@theme inline {
+  --color-ink: var(--ink);
+  --color-sub: var(--sub);
+  --color-bg: var(--bg);
+  --color-paper: var(--paper);
+  --color-soft: var(--soft);
+  --color-edge: var(--edge);
+  --color-berry: var(--berry);
+  --color-tint: var(--tint);
+  --color-wash: var(--wash);
+  --color-deep: var(--deep);
+  --color-tone: var(--tone);
+}
+@source "../../index.html";

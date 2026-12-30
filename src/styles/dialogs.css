@@ -1,0 +1,70 @@
+#grip,
+#shade {
+  @apply hidden;
+}
+dialog {
+  @apply max-w-none max-h-[85dvh] rounded-[30px] bg-paper text-ink;
+  width: min(520px, 94vw);
+  border: 0;
+  padding: 20px 24px 26px;
+  box-shadow: 0 20px 100px #29102423;
+}
+dialog[open] {
+  @apply flex flex-col;
+}
+dialog::backdrop,
+#shade {
+  background: #25152244;
+  backdrop-filter: blur(6px);
+}
+#modalTitle {
+  @apply text-[23px] mb-3;
+}
+#panel {
+  @apply p-[2px];
+  scrollbar-width: none;
+}
+:is(#panel, #context) button.menu-line {
+  @apply w-full justify-start text-left min-h-[54px] p-[10px] gap-[14px];
+}
+#panel .field {
+  @apply text-ink w-full;
+  margin: 4px 0 14px;
+}
+#panel p {
+  margin: 4px 0 16px;
+}
+#panel textarea {
+  @apply w-full text-[19px] h-[42dvh];
+}
+#panel .primary {
+  @apply w-full mt-[10px] min-h-13;
+}
+#colors button {
+  @apply rounded-full;
+  color: #281d24;
+}
+.model {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.model strong {
+  @apply text-[16px] tracking-[-0.02em] font-[550] block;
+}
+.model .pill {
+  padding: 0 13px;
+}
+.model button {
+  @apply text-berry;
+}
+progress {
+  @apply w-full h-[6px] accent-tone;
+}
+#toast {
+  @apply fixed bg-ink text-paper rounded-[20px] w-max max-w-[90%] pointer-events-none;
+  bottom: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 22px;
+  z-index: 8;
+}

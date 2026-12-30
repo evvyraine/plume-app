@@ -1,0 +1,199 @@
+.item {
+  @apply select-none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+}
+.item:active {
+  transform: none;
+}
+h1[tabindex="0"] {
+  @apply cursor-text;
+}
+h1 input {
+  @apply block p-0;
+  outline: none;
+  box-shadow: inset 0 -2px var(--tone);
+}
+.playback {
+  @apply aspect-square flex-none rounded-full bg-tone text-deep;
+  width: clamp(54px, 9vh, 80px);
+  box-shadow: 0 0 0 6px var(--tint);
+}
+.playback:hover {
+  @apply bg-tone;
+  filter: brightness(0.96);
+}
+.playback svg {
+  @apply w-[48%] h-auto;
+}
+.timeline input {
+  @apply block appearance-none h-[38px] m-0 cursor-pointer accent-tone;
+  background: linear-gradient(
+      to right,
+      var(--tone) var(--played, 0%),
+      var(--edge) 0
+    )
+    center / 100% 6px no-repeat;
+}
+.timeline input::-webkit-slider-thumb {
+  @apply appearance-none w-4 h-4 rounded-full bg-tone;
+}
+.timeline input::-moz-range-thumb {
+  @apply bg-tone;
+  border: none;
+}
+#modalTitle button {
+  @apply flex-none;
+}
+#dialogLabel {
+  @apply flex-1 min-w-0 overflow-hidden text-ellipsis whitespace-nowrap;
+}
+#context {
+  @apply w-max m-0 bg-paper text-ink rounded-[16px] p-[5px];
+  inset: auto;
+  opacity: 0;
+  transform: translateY(5px);
+  transition:
+    opacity 0.18s,
+    transform 0.2s var(--curve),
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+  border: 1px solid var(--edge);
+  box-shadow: 0 10px 40px #29102424;
+}
+#context button.menu-line {
+  @apply min-h-10 gap-[10px] text-[15px] rounded-[11px];
+  padding: 8px 14px 8px 10px;
+}
+#context svg {
+  @apply w-[19px] h-[19px];
+}
+#context button:last-child {
+  @apply text-berry;
+}
+.timeline,
+.playback {
+  animation: appear 0.24s var(--curve);
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+dialog {
+  --away: translateY(14px) scale(0.96);
+  transition:
+    opacity 0.22s,
+    transform 0.32s var(--curve);
+}
+dialog::backdrop {
+  opacity: var(--dim, 1);
+  transition: opacity 0.28s;
+}
+dialog.closing {
+  @apply pointer-events-none;
+  opacity: 0;
+  transform: var(--away);
+}
+dialog.closing::backdrop {
+  opacity: 0;
+}
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: var(--away);
+  }
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+@media (max-width: 900px) {
+  dialog {
+    --away: translateY(100%);
+    padding-top: 12px;
+  }
+  dialog::before {
+    @apply flex-none w-11 h-[5px] rounded-[8px] bg-edge;
+    content: "";
+    margin: 0 auto 6px;
+  }
+  dialog.closing {
+    opacity: 1;
+  }
+  @starting-style {
+    dialog[open] {
+      opacity: 1;
+    }
+  }
+  aside.dragging,
+  body:has(aside.dragging) #shade {
+    visibility: visible;
+  }
+  .dragging,
+  .dragging::backdrop,
+  body:has(aside.dragging) #shade {
+    @apply select-none;
+    transition: none;
+  }
+  body:has(aside.dragging) #shade {
+    opacity: var(--dim);
+  }
+  #studio:has(.timeline) #status {
+    @apply text-[15px];
+  }
+  #status [data-action="restart"] {
+    @apply text-[13px];
+    padding-inline: 9px;
+  }
+  #controls:has(.timeline) {
+    @apply mt-[18px];
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog::backdrop {
+    transition: none;
+  }
+}
+
+#context:popover-open {
+  @apply grid;
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  #context:popover-open {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+#context:not(:popover-open) {
+  @apply pointer-events-none;
+}
+#toast {
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+}
+#toast:empty {
+  @apply block;
+  opacity: 0;
+  visibility: hidden;
+}
+@starting-style {
+  #toast:not(:empty) {
+    opacity: 0;
+  }
+}
+@media (max-width: 360px) {
+  #status [data-action="restart"] {
+    @apply gap-1;
+    padding-inline: 6px;
+  }
+  #studio:has(.timeline) {
+    padding-inline: 14px;
+  }
+  #studio:has(.timeline) #status {
+    @apply text-[14px];
+  }
+}

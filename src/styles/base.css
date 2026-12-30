@@ -1,0 +1,100 @@
+@font-face {
+  font-family: Inter;
+  src: url(/latin.woff2);
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: Inter;
+  src: url(/cyrillic.woff2);
+  font-weight: 100 900;
+  unicode-range: U+0400-04FF;
+}
+:root {
+  --tone: #e577b8;
+  --ink: #211d21;
+  --sub: #746d74;
+  --bg: #fbf8fa;
+  --paper: #fff;
+  --soft: #f5f2f4;
+  --edge: #ede8eb;
+  --berry: color-mix(in srgb, var(--tone), #310020 55%);
+  --tint: color-mix(in srgb, var(--tone) 20%, var(--paper));
+  --wash: color-mix(in srgb, var(--tone) 9%, var(--paper));
+  --deep: color-mix(in srgb, var(--tone), #270019 75%);
+  --rail: 86px;
+  --side: 334px;
+  --pad: 32px;
+  --curve: cubic-bezier(0.2, 0.8, 0.25, 1);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f7f3f6;
+    --sub: #bab0b8;
+    --paper: #242125;
+    --soft: #322e33;
+    --edge: #39343a;
+    --bg: #19171a;
+    --berry: color-mix(in srgb, var(--tone), white 30%);
+  }
+}
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+*:hover {
+  scrollbar-color: var(--edge) transparent;
+}
+body {
+  @apply m-0 bg-bg text-ink tracking-[-0.02em] flex h-dvh overflow-hidden;
+  font:
+    450 16px/1.45 Inter,
+    system-ui,
+    sans-serif;
+}
+button,
+input,
+select,
+textarea {
+  @apply tracking-[inherit] min-w-0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+}
+button {
+  @apply cursor-pointer inline-flex items-center justify-center gap-[9px] min-h-11 min-w-11 rounded-[16px] p-0 touch-manipulation;
+  transition:
+    background 0.2s,
+    transform 0.22s var(--curve),
+    color 0.2s;
+}
+button:active {
+  transform: scale(0.93);
+}
+button:disabled {
+  @apply cursor-default;
+  opacity: 0.42;
+}
+@media (hover: hover) {
+  button:hover {
+    @apply bg-soft;
+  }
+  .pill:hover,
+  .primary:hover,
+  #mic:hover {
+    filter: brightness(0.96);
+  }
+}
+svg {
+  @apply w-[23px] h-[23px] fill-current flex-none;
+}
+:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: -2px;
+}
+#logo svg {
+  @apply w-[42px] h-[42px];
+}
