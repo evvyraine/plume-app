@@ -17,7 +17,7 @@ def encoded(name):
 html = (dist / "index.html").read_text()
 css = next((dist / "assets").glob("*.css")).read_text()
 js = next((dist / "assets").glob("*.js")).read_text()
-resources = {f: encoded(f) for f in ["tinyasr.wasm", "silero_vad.onnx.gz", "tinypar.tpar.gz"]}
+resources = {f: encoded(f) for f in ["tinyasr.wasm", "tinytranslate.wasm", "silero_vad.onnx.gz", "tinypar.tpar.gz"]}
 for font in ("latin.woff2", "cyrillic.woff2"):
     css = css.replace("../" + font, "data:font/woff2;base64," + encoded(font))
 html = re.sub(r"<link [^>]+>|<script [^>]+></script>", "", html)

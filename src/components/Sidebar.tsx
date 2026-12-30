@@ -13,7 +13,8 @@ import {
   get,
   open,
   select,
-  newProject,
+  createProject,
+  preferences,
   toggleSidebar,
   useApp,
   useTr,
@@ -25,6 +26,7 @@ import { ProjectOptions } from "./Dialogs";
 
 export function Navigation() {
   const t = useTr(),
+    mode = useApp((s) => s.mode),
     sheet = useApp((s) => s.sheet),
     ref = useRef<HTMLElement>(null);
   useGesture(ref, "open");
@@ -41,12 +43,25 @@ export function Navigation() {
           icon="home-5"
           action="home"
           label={t("Главная", "Home")}
-          className={sheet ? "" : "on"}
+          className={!sheet && mode === "transcribe" ? "on" : ""}
           onClick={() => {
-            set({ sheet: false });
+            preferences({ mode: "transcribe" });
+            set({ mode: "transcribe", sheet: false });
             document
               .querySelector("article")
               ?.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        />
+        <Button
+          icon="translate-2"
+          action="translate"
+          label={t("Перевод", "Translate")}
+          className={!sheet && mode === "translate" ? "on" : ""}
+          onClick={() => {
+            if (!busy()) {
+              preferences({ mode: "translate" });
+              set({ mode: "translate", sheet: false });
+            }
           }}
         />
         <Button
@@ -129,11 +144,57 @@ function ContextMenu({
     </div>
   );
 }
+function ProjectFilter() {
+  const t = useTr(),
+    filter = useApp((s) => s.prefs.projectFilter ?? "all");
+  const options = [
+    {
+      value: "all" as const,
+      label: t("Все", "All"),
+      icon: "inbox-2" as const,
+    },
+    {
+      value: "translate" as const,
+      label: t("Переводы", "Translations"),
+      icon: "translate-2" as const,
+    },
+    {
+      value: "transcribe" as const,
+      label: t("Расшифровки", "Transcripts"),
+      icon: "file-text" as const,
+    },
+  ];
+  return (
+    <div
+      id="projectFilter"
+      role="radiogroup"
+      aria-label={t("Что показывать", "Show")}
+    >
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          role="radio"
+          aria-checked={filter === option.value}
+          title={option.label}
+          onClick={() => preferences({ projectFilter: option.value })}
+        >
+          <Icon name={option.icon} />
+          <span>{option.label}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
 function ProjectList() {
   const t = useTr(),
     projects = useApp((s) => s.projects),
-    current = useApp((s) => s.current.id),
+    mode = useApp((s) => s.mode),
+    activeTranslateId = useApp((s) => s.activeTranslateId),
+    filter = useApp((s) => s.prefs.projectFilter ?? "all"),
+    currentId = useApp((s) => s.current.id),
     query = useApp((s) => s.query.toLowerCase());
+  const current = mode === "translate" ? activeTranslateId : currentId;
   const [menu, setMenu] = useState<Menu | null>(null);
   const dismiss = useCallback(() => setMenu(null), []);
   const list = useRef<HTMLDivElement>(null),
@@ -178,9 +239,20 @@ function ProjectList() {
   const today = new Date(),
     yesterday = new Date();
   yesterday.setDate(today.getDate() - 1);
-  const filtered = projects.filter((p) =>
-    (p.title + " " + p.text).toLowerCase().includes(query),
-  );
+  const filtered = projects
+    .filter((p) => {
+      const kind = p.kind === "translation" ? "translate" : "transcribe";
+      if (filter !== "all" && filter !== kind) return false;
+      return (p.title + " " + p.text + " " + (p.translation ?? ""))
+        .toLowerCase()
+        .includes(query);
+    });
+  const emptyLabel =
+    filter === "translate"
+      ? t("Нет переводов", "No translations")
+      : filter === "transcribe"
+        ? t("Нет расшифровок", "No transcripts")
+        : t("Нет проектов", "No projects");
   let last = "";
   return (
     <>
@@ -197,9 +269,7 @@ function ProjectList() {
             cancel();
         }}
       >
-        {!filtered.length && (
-          <p className="hint">{t("Нет проектов", "No projects")}</p>
-        )}
+        {!filtered.length && <p className="hint">{emptyLabel}</p>}
         {filtered.map((p) => {
           const d = new Date(p.date).toDateString();
           const group =
@@ -218,7 +288,11 @@ function ProjectList() {
                 </div>
               )}
               <button
-                className={"item " + (current === p.id ? "current" : "")}
+                className={
+                  "item " +
+                  (current === p.id ? "current " : "") +
+                  (p.kind === "translation" ? "translation" : "")
+                }
                 data-action={"open:" + p.id}
                 onPointerDown={(e) => begin(e, p)}
                 onContextMenu={(e) => {
@@ -230,13 +304,23 @@ function ProjectList() {
                 onClick={() => select(p)}
               >
                 <div className="row">
-                  <span className="truncate block font-[610] text-[16px] tracking-[-.026em]">
-                    {p.title}
-                  </span>
-                  <small>{clock(p.duration || 0)}</small>
+                  <div className="item-title">
+                    <Icon
+                      name={p.kind === "translation" ? "translate-2" : "file-text"}
+                    />
+                    <span className="truncate block font-[610] text-[16px] tracking-[-.026em]">
+                      {p.title}
+                    </span>
+                  </div>
+                  <small>
+                    {p.kind === "translation"
+                      ? `${(p.src || "en").toUpperCase()} → ${(p.tgt || "ru").toUpperCase()}`
+                      : clock(p.duration || 0)}
+                  </small>
                 </div>
                 <p className="line-clamp-2 text-[14px] leading-[1.46] text-sub wrap-anywhere mt-[6px] mb-0">
-                  {p.text.slice(0, 160) || t("Без текста", "No text")}
+                  {((p.kind === "translation" ? p.translation || p.text : p.text) || "")
+                    .slice(0, 160) || t("Без текста", "No text")}
                 </p>
               </button>
             </Fragment>
@@ -250,6 +334,7 @@ function ProjectList() {
 export function Sidebar() {
   const t = useTr(),
     query = useApp((s) => s.query),
+    mode = useApp((s) => s.mode),
     sheet = useApp((s) => s.sheet),
     collapsed = useApp((s) => s.collapsed);
   const ref = useRef<HTMLElement>(null);
@@ -283,9 +368,13 @@ export function Sidebar() {
           <strong className="text-[28px]">Plume</strong>
           <Button
             icon="add"
-            label={t("Новый проект", "New project")}
+            label={
+              mode === "translate"
+                ? t("Новый перевод", "New translation")
+                : t("Новый проект", "New project")
+            }
             action="new"
-            onClick={() => select(newProject())}
+            onClick={() => createProject()}
           />
         </div>
         <label id="search">
@@ -298,6 +387,7 @@ export function Sidebar() {
             onChange={(e) => set({ query: e.target.value })}
           />
         </label>
+        <ProjectFilter />
         <ProjectList />
       </aside>
     </>

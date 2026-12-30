@@ -98,3 +98,18 @@ svg {
 #logo svg {
   @apply w-[42px] h-[42px];
 }
+.page-open {
+  animation: page-open 0.42s var(--curve) both;
+}
+@keyframes page-open {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}

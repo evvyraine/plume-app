@@ -222,7 +222,10 @@ export function Workspace() {
   const project = useApp((s) => s.current),
     active = useApp((s) => !!s.session);
   return (
-    <main className="flex flex-col flex-1 min-w-0 max-w-[1210px] mx-auto my-auto h-full gap-[18px]">
+    <main
+      key={project.id}
+      className="page-open flex flex-col flex-1 min-w-0 max-w-[1210px] mx-auto my-auto h-full gap-[18px]"
+    >
       <Header project={project} active={active} />
       <Transcript key={project.id} project={project} active={active} />
       <Studio />

@@ -1,0 +1,186 @@
+.tt-controls {
+  @apply flex flex-col gap-3;
+  padding: 0 4px;
+}
+.tt-bar {
+  @apply flex flex-wrap items-center gap-2;
+}
+#tt-swap {
+  @apply rounded-full bg-soft text-berry flex-none;
+}
+#tt-go {
+  @apply h-11 flex-none;
+}
+.tt-options-btn {
+  @apply rounded-full bg-soft text-sub flex-none relative;
+  width: 44px;
+  height: 44px;
+}
+.tt-options-btn svg {
+  width: 21px;
+  height: 21px;
+}
+.tt-options-btn.active {
+  background: var(--tint);
+  color: var(--berry);
+}
+.tt-options-btn.active::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--tone);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+@media (hover: hover) {
+  button.tt-options-btn:hover,
+  button.tt-options-btn.active:hover {
+    background: var(--tint);
+    color: var(--berry);
+  }
+}
+
+#tt-options-popover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(360px, calc(100vw - 16px));
+  padding: 14px;
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow:
+    0 20px 60px #29102426,
+    0 2px 10px #29102412;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  transform-origin: top right;
+  transition:
+    opacity 0.16s,
+    transform 0.18s var(--curve);
+}
+#tt-options-popover:popover-open {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  #tt-options-popover:popover-open {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}
+#tt-options-popover.closing {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.97);
+  pointer-events: none;
+}
+#tt-options-title {
+  display: block;
+  padding: 2px 4px 10px;
+  color: var(--berry);
+  font-size: 15px;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+}
+.tt-options-fields {
+  @apply flex flex-col;
+  gap: 9px;
+  width: 100%;
+}
+.tt-option-row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.tt-option-row > span {
+  @apply text-sub;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 520;
+}
+.tt-option-row .select-trigger.select-field {
+  flex: none;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px 0 13px;
+  font-size: 14px;
+  gap: 7px;
+}
+.tt-option-row .select-trigger.select-field .select-leading svg {
+  width: 16px;
+  height: 16px;
+}
+.tt-option-row .select-trigger.select-field.active {
+  background: var(--tint);
+  color: var(--berry);
+  border-color: color-mix(in srgb, var(--tone) 45%, transparent);
+}
+.tt-option-row .select-trigger.select-field.active .select-caret {
+  color: var(--berry);
+}
+.tt-download {
+  padding: 12px var(--pad);
+  gap: 12px;
+}
+.tt-download small {
+  @apply block mb-1;
+}
+.tt-grid {
+  @apply grid flex-1 min-h-0 gap-[18px];
+  grid-template-columns: 1fr 1fr;
+}
+.tt-pane {
+  @apply flex flex-col min-h-0;
+}
+.tt-pane-head {
+  @apply text-berry text-[17px] font-[560] tracking-[-0.025em] gap-1;
+  margin-right: -10px;
+}
+.tt-pane-head small {
+  @apply tabular-nums mr-1;
+}
+.tt-pane-head button {
+  @apply text-sub;
+}
+.tt-pane textarea,
+.tt-pane article {
+  @apply flex-1 min-h-0 resize-none;
+  font-size: clamp(19px, 1.55vw, 24px);
+  line-height: 1.52;
+  padding: 10px 0 8px;
+  outline: none;
+}
+.tt-pane textarea::placeholder {
+  @apply text-sub;
+}
+@media (max-width: 900px) {
+  .tt-controls {
+    padding: 0 2px;
+    gap: 10px;
+  }
+  #tt-go {
+    @apply w-full;
+  }
+  .tt-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    overflow: auto;
+  }
+  .tt-pane {
+    min-height: 160px;
+  }
+  .tt-pane textarea,
+  .tt-pane article {
+    font-size: 18px;
+    line-height: 1.48;
+  }
+}

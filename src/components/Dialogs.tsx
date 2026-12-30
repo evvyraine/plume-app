@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
-import { type Project } from "../domain";
+import { isTranslation, type Project } from "../domain";
 import {
   useApp,
   useTr,
@@ -14,12 +14,14 @@ import {
   remove,
   update,
   failed,
+  translateDraft,
   type Page,
 } from "../store";
 import { language } from "../language";
 import { start } from "../audio/Session";
 import { exportZip } from "../export";
 import { Settings, Models, Languages } from "./Settings";
+import { TranslateModels, TranslateOptionsFields } from "./Translator";
 import { Button, Line } from "./Button";
 import { useGesture } from "../useGesture";
 
@@ -38,6 +40,13 @@ export function ProjectOptions({
         label={t("Редактировать", "Edit")}
         onClick={() => open({ kind: "edit", project })}
       />
+      {project.text && !isTranslation(project) && (
+        <Line
+          icon="translate-2"
+          label={t("Перевести", "Translate")}
+          onClick={() => translateDraft(project.text)}
+        />
+      )}
       <Line
         icon="download"
         label={t("Экспорт проекта", "Export project")}
@@ -60,10 +69,12 @@ export function ProjectOptions({
 }
 function Editor({ project }: { project: Project }) {
   const t = useTr(),
+    translation = isTranslation(project),
     [title, setTitle] = useState(project.title),
-    [text, setText] = useState(project.text);
+    [text, setText] = useState(project.text),
+    [translated, setTranslated] = useState(project.translation ?? "");
   return (
-    <>
+    <div className={translation ? "translation-editor" : undefined}>
       <input
         className="field"
         id="name"
@@ -72,13 +83,32 @@ function Editor({ project }: { project: Project }) {
         value={title}
         onChange={(e) => setTitle(e.target.value)}
       />
+      {translation && (
+        <div className="hint tt-editor-label">
+          {t("Исходный текст", "Source text")}
+        </div>
+      )}
       <textarea
         id="text"
         dir="auto"
-        aria-label="Transcript"
+        aria-label={translation ? t("Исходный текст", "Source text") : "Transcript"}
         value={text}
         onChange={(e) => setText(e.target.value)}
       />
+      {translation && (
+        <>
+          <div className="hint tt-editor-label">
+            {t("Перевод", "Translation")}
+          </div>
+          <textarea
+            id="translation"
+            dir="auto"
+            aria-label={t("Перевод", "Translation")}
+            value={translated}
+            onChange={(e) => setTranslated(e.target.value)}
+          />
+        </>
+      )}
       <Button
         className="primary"
         action="save"
@@ -90,11 +120,12 @@ function Editor({ project }: { project: Project }) {
             ...project,
             title: title.trim() || project.title,
             text: text.trim(),
+            ...(translation ? { translation: translated.trim() } : {}),
           });
           close();
         }}
       />
-    </>
+    </div>
   );
 }
 function useContent(page: Page) {
@@ -110,6 +141,16 @@ function useContent(page: Page) {
           : t("Модели TinyASR", "TinyASR models"),
         content: <Models />,
       };
+    case "tt-models":
+      return {
+        title: t("Модели TinyTranslate", "TinyTranslate models"),
+        content: <TranslateModels />,
+      };
+    case "translate-options":
+      return {
+        title: t("Опции перевода", "Translation options"),
+        content: <TranslateOptionsFields prefix="tt-dialog" />,
+      };
     case "languages":
       return {
         title: t("Язык записи", "Speech language"),
@@ -124,7 +165,9 @@ function useContent(page: Page) {
       };
     case "edit":
       return {
-        title: t("Редактирование", "Edit transcript"),
+        title: isTranslation(page.project)
+          ? t("Редактирование перевода", "Edit translation")
+          : t("Редактирование", "Edit transcript"),
         content: <Editor project={page.project} />,
       };
     case "delete":
@@ -202,7 +245,7 @@ export function Dialog({ page }: { page: Page }) {
     const from = previousHeight.current,
       to = el.offsetHeight;
     previousHeight.current = to;
-    if (!from || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const options = { duration: 240, easing: "ease-out" };
     body.animate(
       [
@@ -211,7 +254,7 @@ export function Dialog({ page }: { page: Page }) {
       ],
       options,
     );
-    if (from !== to)
+    if (from && from !== to)
       el.animate([{ height: from + "px" }, { height: to + "px" }], options);
   }, [page]);
   useLayoutEffect(() => {

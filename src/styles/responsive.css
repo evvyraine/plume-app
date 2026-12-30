@@ -24,17 +24,22 @@
   }
   nav {
     @apply w-full bg-tone touch-none text-deep;
-    padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
     border-radius: 26px 26px 0 0;
+    overflow: hidden;
   }
   #logo {
     @apply hidden;
   }
   #nav {
-    @apply flex-row w-full justify-around m-0 gap-0;
+    @apply flex-row w-full justify-around items-center m-0 gap-1;
   }
   nav button {
-    @apply w-18 h-[54px] rounded-[40px];
+    @apply h-[54px] rounded-[40px];
+    flex: 1 1 0;
+    width: auto;
+    max-width: 72px;
+    min-width: 0;
   }
   nav button.on,
   nav button:hover {
@@ -202,12 +207,17 @@
     @apply w-17;
     border-radius: 0 20px 20px 0;
     margin-right: 10px;
+    padding: 10px 7px;
+    overflow: hidden;
   }
   #nav {
     @apply flex-col items-center;
   }
   nav button {
-    @apply w-[54px];
+    @apply w-[54px] h-[54px];
+    flex: none;
+    max-width: none;
+    min-width: 0;
   }
   #studio {
     @apply flex items-center gap-4;

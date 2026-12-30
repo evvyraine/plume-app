@@ -7,6 +7,8 @@
 @import "./dialogs.css";
 @import "./responsive.css";
 @import "./interactions.css";
+@import "./translate.css";
+@import "./select.css";
 
 @source "../main.tsx";
 @theme inline {

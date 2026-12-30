@@ -28,13 +28,32 @@ async function write(update: (store: IDBObjectStore) => void) {
     }
   });
 }
-export const loadPreferences = () =>
-  read<Preferences | undefined>((s) => s.get("prefs"));
+const PREFS_CACHE = "plume-v1:preferences";
+function cachedPreferences() {
+  try {
+    const raw = localStorage.getItem(PREFS_CACHE);
+    return raw ? (JSON.parse(raw) as Preferences) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+export async function loadPreferences() {
+  const stored = await read<Preferences | undefined>((s) => s.get("prefs"));
+  // The local mirror is written synchronously, so an immediate reload keeps
+  // the last selected mode and filters even before IndexedDB finishes.
+  return cachedPreferences() ?? stored;
+}
 export const loadProjects = () =>
   read<Project[] | undefined>((s) => s.get("projects"));
 export const keys = () => read((s) => s.getAllKeys());
-export const savePreferences = (prefs: Preferences) =>
-  write((s) => s.put(prefs, "prefs"));
+export function savePreferences(prefs: Preferences) {
+  try {
+    localStorage.setItem(PREFS_CACHE, JSON.stringify(prefs));
+  } catch {
+    // IndexedDB remains the primary store when local storage is unavailable.
+  }
+  return write((s) => s.put(prefs, "prefs"));
+}
 export const loadModel = (name: string) =>
   read<ArrayBuffer>((s) => s.get(name));
 export const saveModel = (name: string, data: ArrayBuffer) =>

@@ -68,3 +68,15 @@ progress {
   padding: 14px 22px;
   z-index: 8;
 }
+
+.tt-editor-label {
+  margin: 2px 0 0;
+  font-size: 13px;
+}
+#panel .translation-editor textarea {
+  height: 24dvh;
+  min-height: 96px;
+}
+#panel .translation-editor .field {
+  margin-bottom: 10px;
+}

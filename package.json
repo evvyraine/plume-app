@@ -3,10 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --port 8080 --strictPort",
+    "dev": "vite --port 5173",
     "check": "tsc --noEmit",
     "build": "npm run check && vite build",
-    "preview": "vite preview --port 8080 --strictPort",
+    "preview": "vite preview --port 4173",
     "test": "npm run build && playwright test"
   },
   "dependencies": {

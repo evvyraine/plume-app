@@ -14,12 +14,15 @@ import {
   failed,
 } from "../store";
 import { exportZip } from "../export";
+import { useTranslate } from "../translate/engine";
 import { Button, Line } from "./Button";
+import { Select } from "./Select";
 
 export function Settings() {
   const t = useTr(),
     { tone, locale, spoken } = useApp((s) => s.prefs),
-    installed = useApp((s) => s.installed);
+    installed = useApp((s) => s.installed),
+    ttInstalled = useTranslate((s) => s.installed);
   return (
     <>
       <div className="hint">{t("Цвет акцента", "Accent color")}</div>
@@ -37,19 +40,22 @@ export function Settings() {
           />
         ))}
       </div>
-      <label className="row model">
+      <div className="row model">
         <span>{t("Интерфейс", "Interface")}</span>
-        <select
+        <Select
           id="locale"
           value={locale}
-          onChange={(e) =>
-            preferences({ locale: e.target.value as Preferences["locale"] })
+          options={[
+            { value: "ru", label: "Русский" },
+            { value: "en", label: "English" },
+          ]}
+          onChange={(value) =>
+            preferences({ locale: value as Preferences["locale"] })
           }
-        >
-          <option value="ru">Русский</option>
-          <option value="en">English</option>
-        </select>
-      </label>
+          label={t("Интерфейс", "Interface")}
+          variant="compact"
+        />
+      </div>
       <Line
         action="languages"
         icon="global"
@@ -65,6 +71,14 @@ export function Settings() {
           t("Модели распознавания", "Speech models") + " · " + installed.length
         }
         onClick={() => push({ kind: "models" })}
+      />
+      <Line
+        action="tt-models"
+        icon="translate-2"
+        label={
+          t("Модели перевода", "Translation models") + " · " + ttInstalled.length
+        }
+        onClick={() => push({ kind: "tt-models" })}
       />
       <Line
         action="all"

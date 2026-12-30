@@ -22,6 +22,7 @@ export default defineConfig({
           "192.png",
           "512.png",
           "tinyasr.wasm",
+          "tinytranslate.wasm",
           "silero_vad.onnx.gz",
           "tinypar.tpar.gz",
           "latin.woff2",

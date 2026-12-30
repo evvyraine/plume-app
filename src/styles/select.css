@@ -1,0 +1,299 @@
+.select-trigger {
+  @apply inline-flex items-center justify-between bg-soft text-ink cursor-pointer;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid transparent;
+  font-weight: 520;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.22s var(--curve);
+}
+.select-trigger:active {
+  transform: scale(0.97);
+}
+.select-trigger:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.select-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+.select-leading,
+.select-caret {
+  @apply inline-flex items-center justify-center flex-none;
+}
+.select-leading svg {
+  width: 17px;
+  height: 17px;
+}
+.select-caret {
+  color: var(--sub);
+  transition: transform 0.22s var(--curve);
+}
+.select-caret svg {
+  width: 16px;
+  height: 16px;
+}
+.select-trigger.open .select-caret {
+  transform: rotate(180deg);
+}
+.select-trigger.select-field {
+  flex: 1 1 0;
+  min-width: 120px;
+  height: 46px;
+  padding: 0 15px 0 16px;
+  border-radius: 999px;
+  font-size: 15px;
+  gap: 8px;
+}
+.select-trigger.select-field.open,
+.select-trigger.select-field:hover {
+  background: var(--tint);
+  color: var(--berry);
+}
+.select-trigger.select-field.open .select-caret,
+.select-trigger.select-field:hover .select-caret {
+  color: var(--berry);
+}
+.select-trigger.select-chip {
+  height: 38px;
+  padding: 0 11px 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sub);
+  gap: 6px;
+}
+.select-trigger.select-chip .select-leading svg {
+  width: 16px;
+  height: 16px;
+}
+.select-trigger.select-chip .select-caret svg {
+  width: 14px;
+  height: 14px;
+}
+.select-trigger.select-chip.active,
+.select-trigger.select-chip.open {
+  background: var(--tint);
+  color: var(--berry);
+  border-color: color-mix(in srgb, var(--tone) 45%, transparent);
+}
+.select-trigger.select-chip.active .select-caret,
+.select-trigger.select-chip.open .select-caret {
+  color: var(--berry);
+}
+.select-trigger.select-compact {
+  flex: none;
+  max-width: 170px;
+  height: 38px;
+  padding: 0 11px 0 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  gap: 6px;
+}
+.select-trigger.select-compact .select-caret svg {
+  width: 15px;
+  height: 15px;
+}
+.model .select-trigger.select-compact {
+  background: var(--soft);
+  color: var(--ink);
+}
+.model .select-trigger.select-compact.open,
+.model .select-trigger.select-compact:hover {
+  background: var(--tint);
+  color: var(--berry);
+}
+
+.select-menu {
+  @apply bg-paper text-ink;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+  box-shadow:
+    0 18px 60px #29102426,
+    0 2px 10px #29102412;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  z-index: 20;
+  transform-origin: top center;
+  animation: select-in 0.2s var(--curve) both;
+}
+.select-menu::-webkit-scrollbar {
+  display: none;
+}
+.select-menu.above {
+  transform-origin: bottom center;
+  animation-name: select-in-above;
+}
+.select-menu.closing {
+  animation: select-out 0.15s var(--curve) both;
+  pointer-events: none;
+}
+.select-menu.above.closing {
+  animation-name: select-out-above;
+}
+.select-search {
+  position: sticky;
+  top: -6px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  margin: -6px -6px 6px;
+  padding: 7px 8px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--edge);
+  border-radius: 21px 21px 0 0;
+}
+.select-search svg {
+  position: absolute;
+  left: 20px;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  color: var(--sub);
+  pointer-events: none;
+}
+.select-search input {
+  height: 40px;
+  padding: 0 12px 0 34px;
+  border-radius: 13px;
+  background: var(--soft);
+  font-size: 14px;
+  font-weight: 480;
+}
+.select-search input:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--tone) 60%, transparent);
+  outline-offset: -2px;
+}
+.select-empty {
+  @apply text-sub;
+  padding: 16px 12px;
+  text-align: center;
+  font-size: 14px;
+}
+.select-option {
+  @apply flex items-center justify-between gap-[10px] w-full text-left;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 12px 8px 14px;
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 460;
+  color: var(--ink);
+  background: transparent;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.select-option:hover,
+.select-option.active {
+  background: var(--soft);
+}
+.select-option.selected {
+  color: var(--berry);
+  font-weight: 560;
+}
+.select-option.selected.active,
+.select-option.selected:hover {
+  background: var(--tint);
+}
+.select-option:active {
+  transform: none;
+}
+.select-option-label {
+  @apply flex items-center gap-[8px] min-w-0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.select-option-icon,
+.select-option-check {
+  @apply inline-flex items-center justify-center flex-none;
+}
+.select-option-icon svg {
+  width: 17px;
+  height: 17px;
+}
+.select-option-check {
+  color: var(--berry);
+}
+.select-option-check svg {
+  width: 18px;
+  height: 18px;
+}
+.select-menu.select-chip .select-option,
+.select-menu.select-compact .select-option {
+  min-height: 38px;
+  font-size: 14px;
+  border-radius: 14px;
+}
+
+@keyframes select-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes select-in-above {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes select-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+}
+@keyframes select-out-above {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+}
+
+@media (max-width: 900px) {
+  .select-trigger.select-field {
+    min-width: 0;
+    height: 44px;
+    padding: 0 11px 0 13px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .select-trigger.select-chip {
+    height: 36px;
+    padding: 0 9px 0 10px;
+    font-size: 13px;
+    gap: 5px;
+  }
+}

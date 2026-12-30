@@ -38,5 +38,5 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print("Plume — http://127.0.0.1:8080", flush=True)
-    ThreadingHTTPServer(("127.0.0.1", 8080), Handler).serve_forever()
+    print("Plume — http://127.0.0.1:8081", flush=True)
+    ThreadingHTTPServer(("127.0.0.1", 8081), Handler).serve_forever()

@@ -12,7 +12,14 @@ export async function exportZip(items: Project[]) {
       p.id.slice(0, 8) +
       "-" +
       p.title.replace(/[^\p{L}\p{N} _-]/gu, "").slice(0, 72);
-    files[name + ".txt"] = strToU8(p.text);
+    if (p.kind === "translation") {
+      files[name + "." + (p.src || "source") + ".txt"] = strToU8(p.text);
+      files[name + "." + (p.tgt || "translation") + ".txt"] = strToU8(
+        p.translation ?? "",
+      );
+    } else {
+      files[name + ".txt"] = strToU8(p.text);
+    }
     if (p.audio) {
       const blob = await loadAudio(p.id);
       if (!blob) throw Error("Missing recording");
